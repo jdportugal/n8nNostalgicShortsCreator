@@ -1,0 +1,2230 @@
+{
+"nodes": [
+{
+"parameters": {
+"promptType": "define",
+"text": "=Take a look at the following five scripts:\nScript 1\nThe ironic thing about life is that you are a different person to everyone you meet. To some, you're quiet. To others, you never stop talking. Some remember you for your kindness. Others for the time you walked away. You are a villain in someone's story, a hero in anothers. And to most, you're just a passing thought, a name they once knew. You don't exist as one person, but as countless versions of yourself, shaped by fleeting moments and personal perceptions. And here's what's unsettling. You will never truly know yourself the way others do. You will never hear your own laughter the way someone else does. You will never see the way your absence lingers in a room you used to fill. To yourself, you are just you. But in reality, you are a thousand different stories, none of which you will ever get to read.\n\nScript 2\nWhen someone knows they deserve better but still stays with the one who breaks them, that's called cognitive dissonance. It's the pain of knowing the truth and still choosing the lie. One part of them whispers, \"I'm not happy.\" The other clings to, \"But I love them.\" And in that tension, something heavy grows. They start to question themselves more than the relationship. They convince themselves that love is supposed to hurt, that maybe they're asking for too much, that staying is the brave thing to do. But love that breaks you isn't love. It's fear of being alone, of starting over, of facing the grief that comes with letting go. Still, there comes a day when the pain of staying finally outweighs the fear of leaving.\n\nScript 3\nThere are five stages of relationships. And here's the interesting part. Most people never make it past stage two. Stage one is the honeymoon phase. Chemistry is high. Red flags are invisible. You're bonding over similarities, not reality. Then comes stage two, the power struggle. You start seeing the differences. You stop idealizing and start criticizing. Little things become big things. Most couples get stuck here forever, fighting for control, resenting what used to feel cute, or they break up and repeat stage one with someone else. New person, same pattern. Stage three is acceptance. You realize this person might never change. Can you love them anyway? Can you build something better together? Most people quit here because it's hard. It's not excitement anymore. It's work. Stage four is real commitment, not convenience, not conditions. You're building something that lasts. Stage five is oneness. You understand each other better than you understand yourselves. But you don't get there by chasing feelings. You get there by choosing each other through everything.\n\nScript 4\nThere's a theory called the last meeting. Once you and someone you loved have learned what you needed from each other, you'll never cross paths again. It doesn't matter if you live 10 minutes away. Doesn't matter if you have the same friends, go to the same places. You won't run into each other. Not in any real way. Because whatever you needed to teach each other is done. And I know part of you is still waiting, thinking maybe you'll see them somewhere and everything will click back into place. That you'll lock eyes and it'll all make sense again. But the truth is, your last goodbye probably already happened. You just didn't know it was the last time. No closure, no final conversation, just a regular day that turned out to be the end. That's hard to accept. But what you had was real. It mattered. It changed you, even if it couldn't last.\n\nScript 5\nDo you know the invisible string theory? It is said the universe will keep two people apart until the timing is right. When they finally meet, there will be so many coincidences in the timing. But if one thing would have fallen out of line, they would have never crossed paths. But the universe aligns and they will realize everything they just went through before they met was just preparing their heart for them. \n\nCreate a new script in the same style but slightly longer (about 12 blocks). Each script should be comprised of sentences, followed by the mood that best fits them, from the following list, using the exact words bellow:\n\nlove,family,motivation,sad or ambient.\n\nIf you don't know which mood is best use ambient. Give me a title for the video, that ends with hashtags like #hopecore #quoutes #lifequotes #thoughts #relationships\n\nKeep the sentences small to medium.",
+"hasOutputParser": true,
+"options": {}
+},
+"type": "@n8n/n8n-nodes-langchain.agent",
+"typeVersion": 3,
+"position": [
+-1440,
+-2112
+],
+"id": "dbda4d53-ee74-4499-844b-0ec374586c90",
+"name": "AI Agent"
+},
+{
+"parameters": {
+"model": {
+"__rl": true,
+"mode": "list",
+"value": "gpt-4.1-mini"
+},
+"builtInTools": {},
+"options": {}
+},
+"type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+"typeVersion": 1.3,
+"position": [
+-1520,
+-1872
+],
+"id": "a355841a-14dd-425f-8ce5-1dfe78166bb8",
+"name": "OpenAI Chat Model",
+"credentials": {
+"openAiApi": {
+"id": "R0s8sYROobDmcXYm",
+"name": "OpenAi account"
+}
+}
+},
+{
+"parameters": {
+"jsonSchemaExample": "{\n\t\"title\": \"video title\",\n\t\"scenes\": [\n {\"voiceover\":\"voiceover text\",\"mood\":\"romantic\"},{\"voiceover\":\"voiceover text\",\"mood\":\"romantic\"}\n ]\n}"
+},
+"type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+"typeVersion": 1.3,
+"position": [
+-1200,
+-1872
+],
+"id": "68412a39-2fcb-48ac-b49b-014acd45688e",
+"name": "Structured Output Parser"
+},
+{
+"parameters": {
+"fieldToSplitOut": "output.scenes",
+"options": {}
+},
+"type": "n8n-nodes-base.splitOut",
+"typeVersion": 1,
+"position": [
+-720,
+-2096
+],
+"id": "5d617554-56ec-4b66-84ff-3bd169d77987",
+"name": "Split Out"
+},
+{
+"parameters": {
+"resource": "fileFolder",
+"queryString": "={{ $json.mood }}",
+"filter": {},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-2016,
+-1616
+],
+"id": "ca7940ec-73b2-4062-b57c-be955dbac1af",
+"name": "Search files and folders",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"conditions": {
+"options": {
+"caseSensitive": true,
+"leftValue": "",
+"typeValidation": "strict",
+"version": 2
+},
+"conditions": [
+{
+"id": "034698f5-b909-4d55-9712-c12949cf744e",
+"leftValue": "={{ $json.name }}",
+"rightValue": "mp4",
+"operator": {
+"type": "string",
+"operation": "contains"
+}
+}
+],
+"combinator": "and"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.filter",
+"typeVersion": 2.2,
+"position": [
+-1824,
+-1616
+],
+"id": "7c0b8f62-c5c4-49f1-8674-ab1420641055",
+"name": "Filter"
+},
+{
+"parameters": {
+"type": "random"
+},
+"type": "n8n-nodes-base.sort",
+"typeVersion": 1,
+"position": [
+-1600,
+-1616
+],
+"id": "176468cf-0a58-44c8-926f-6be9135949f7",
+"name": "Sort"
+},
+{
+"parameters": {
+"fieldsToAggregate": {
+"fieldToAggregate": [
+{
+"fieldToAggregate": "id"
+}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.aggregate",
+"typeVersion": 1,
+"position": [
+-1392,
+-1616
+],
+"id": "c742ccdb-b59f-40f5-82cd-6a9cca73f52c",
+"name": "Aggregate"
+},
+{
+"parameters": {
+"content": "## Select clip\n",
+"height": 272,
+"width": 1376,
+"color": 2
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-2368,
+-1728
+],
+"typeVersion": 1,
+"id": "dc79620d-1a69-49f5-8a8e-f6aab62faf9b",
+"name": "Sticky Note"
+},
+{
+"parameters": {
+"resource": "speech",
+"voice": {
+"__rl": true,
+"value": "KOZDBcHHsloao5BEw5IY",
+"mode": "id"
+},
+"text": "={{ $('Loop Over Items').item.json.voiceover }}",
+"additionalOptions": {},
+"requestOptions": {}
+},
+"type": "@elevenlabs/n8n-nodes-elevenlabs.elevenLabs",
+"typeVersion": 1,
+"position": [
+-864,
+-1616
+],
+"id": "b139c9ab-b847-43da-88be-c98210816111",
+"name": "Convert text to speech",
+"credentials": {
+"elevenLabsApi": {
+"id": "QbXYH2TZYbJU4cdC",
+"name": "ElevenLabs account"
+}
+}
+},
+{
+"parameters": {
+"driveId": {
+"__rl": true,
+"mode": "list",
+"value": "My Drive"
+},
+"folderId": {
+"__rl": true,
+"value": "1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd",
+"mode": "list",
+"cachedResultName": "temp",
+"cachedResultUrl": "https://drive.google.com/drive/folders/1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-592,
+-1616
+],
+"id": "c9d00cba-4ae0-40b3-9acf-641151b546fc",
+"name": "Upload file",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"assignments": {
+"assignments": [
+{
+"id": "0b3f3b8a-7457-46f7-9c40-2cd2bfa22e7e",
+"name": "id[0]",
+"value": "={{ $json.id[0] }}",
+"type": "string"
+}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.set",
+"typeVersion": 3.4,
+"position": [
+-1168,
+-1616
+],
+"id": "ee90e173-e7a1-4ce9-92cf-48a176ab14a9",
+"name": "Edit Fields"
+},
+{
+"parameters": {
+"content": "## Generate voiceover\n",
+"height": 272,
+"width": 672,
+"color": 3
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-976,
+-1728
+],
+"typeVersion": 1,
+"id": "4689dc4d-927d-4a9a-bcf7-57e69f465da1",
+"name": "Sticky Note1"
+},
+{
+"parameters": {
+"method": "POST",
+"url": "http://host.docker.internal:8080/add-voiceover",
+"sendBody": true,
+"specifyBody": "json",
+"jsonBody": "={\n \"video_url\": \"https://drive.google.com/uc?id={{ $('Edit Fields').item.json.id[0] }}&export=download\",\n \"audio_url\": \"{{ $json.webContentLink }}\"\n} ",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-1952,
+-1264
+],
+"id": "8a086570-4d1a-4718-870e-66cb2ba35464",
+"name": "HTTP Request7"
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/job-status/{{ $('HTTP Request7').item.json.job_id }}",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-1408,
+-1264
+],
+"id": "b674e17c-4dce-4c89-9c92-b1cd68b407eb",
+"name": "HTTP Request8"
+},
+{
+"parameters": {
+"conditions": {
+"options": {
+"caseSensitive": true,
+"leftValue": "",
+"typeValidation": "strict",
+"version": 2
+},
+"conditions": [
+{
+"id": "8c5c00c9-b740-48aa-b127-2b858864d63a",
+"leftValue": "={{ $json.status }}",
+"rightValue": "=completed",
+"operator": {
+"type": "string",
+"operation": "equals"
+}
+}
+],
+"combinator": "and"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.if",
+"typeVersion": 2.2,
+"position": [
+-1136,
+-1264
+],
+"id": "00a5d9c5-2dd8-49ac-ad68-d898e1b29322",
+"name": "If3"
+},
+{
+"parameters": {
+"amount": 30
+},
+"type": "n8n-nodes-base.wait",
+"typeVersion": 1.1,
+"position": [
+-1616,
+-1264
+],
+"id": "b0ceff5c-402b-473c-b44b-10903481430e",
+"name": "Wait3",
+"webhookId": "6d308458-d7ba-427a-8a29-252aa946dfe2"
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/download/{{ $json.job_id }}",
+"sendBody": true,
+"bodyParameters": {
+"parameters": [
+{}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-864,
+-1264
+],
+"id": "37151c99-101e-458a-8f74-5d87bc55ca68",
+"name": "HTTP Request9"
+},
+{
+"parameters": {
+"driveId": {
+"__rl": true,
+"mode": "list",
+"value": "My Drive"
+},
+"folderId": {
+"__rl": true,
+"value": "1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd",
+"mode": "list",
+"cachedResultName": "temp",
+"cachedResultUrl": "https://drive.google.com/drive/folders/1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-496,
+-1200
+],
+"id": "33965911-6868-4275-a7e2-c41d7cdcd08b",
+"name": "Upload file1",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"options": {}
+},
+"type": "n8n-nodes-base.splitInBatches",
+"typeVersion": 3,
+"position": [
+-2256,
+-1616
+],
+"id": "937b17a3-495a-4c90-96ed-ecc73f17b21f",
+"name": "Loop Over Items"
+},
+{
+"parameters": {
+"fieldsToAggregate": {
+"fieldToAggregate": [
+{
+"fieldToAggregate": "webContentLink"
+}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.aggregate",
+"typeVersion": 1,
+"position": [
+-2224,
+-768
+],
+"id": "ad74faf6-8ad5-4314-9c0b-198b49ca69bd",
+"name": "Aggregate1"
+},
+{
+"parameters": {
+"content": "## Add voiceover to clip",
+"height": 528,
+"width": 2064,
+"color": 4
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-2368,
+-1440
+],
+"typeVersion": 1,
+"id": "c1d9567a-2d70-4142-83b4-6c955cd6f91f",
+"name": "Sticky Note2"
+},
+{
+"parameters": {
+"method": "POST",
+"url": "http://host.docker.internal:8080/join-videos",
+"sendBody": true,
+"specifyBody": "json",
+"jsonBody": "={\n \"urls\": {{ $json.webContentLink.toJsonString() }}\n} ",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-1840,
+-768
+],
+"id": "1261a7ca-18b1-4402-a9b5-3ab964284c2b",
+"name": "HTTP Request"
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/job-status/{{ $('HTTP Request').item.json.job_id }}",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-1376,
+-768
+],
+"id": "7f7fc835-6cf4-458e-b9f3-b36027c992b6",
+"name": "HTTP Request10"
+},
+{
+"parameters": {
+"conditions": {
+"options": {
+"caseSensitive": true,
+"leftValue": "",
+"typeValidation": "strict",
+"version": 2
+},
+"conditions": [
+{
+"id": "8c5c00c9-b740-48aa-b127-2b858864d63a",
+"leftValue": "={{ $json.status }}",
+"rightValue": "=completed",
+"operator": {
+"type": "string",
+"operation": "equals"
+}
+}
+],
+"combinator": "and"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.if",
+"typeVersion": 2.2,
+"position": [
+-1104,
+-768
+],
+"id": "6d3aa1ab-8cc0-4d4d-a704-2b5e40255e29",
+"name": "If"
+},
+{
+"parameters": {
+"amount": 30
+},
+"type": "n8n-nodes-base.wait",
+"typeVersion": 1.1,
+"position": [
+-1600,
+-768
+],
+"id": "6b47b23f-3fc8-4112-be34-e5e7b503b42a",
+"name": "Wait",
+"webhookId": "6d308458-d7ba-427a-8a29-252aa946dfe2"
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/download/{{ $json.job_id }}",
+"sendBody": true,
+"bodyParameters": {
+"parameters": [
+{}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-832,
+-768
+],
+"id": "6cbcd108-49b4-4ade-8f24-bd096eaff36e",
+"name": "HTTP Request11"
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/job-status/{{ $('HTTP Request2').item.json.job_id }}",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-1504,
+-176
+],
+"id": "00f2d572-f9b9-44e6-bfb3-2a129dd71d4f",
+"name": "HTTP Request1"
+},
+{
+"parameters": {
+"method": "POST",
+"url": "http://host.docker.internal:8080/voice-filters",
+"sendBody": true,
+"bodyParameters": {
+"parameters": [
+{
+"name": "url",
+"value": "={{ $json.webContentLink }}"
+},
+{
+"name": "filter_type",
+"value": "radio"
+}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-2192,
+-176
+],
+"id": "878a2008-9bb1-42b9-8631-288d3ec2ebb1",
+"name": "HTTP Request2"
+},
+{
+"parameters": {
+"conditions": {
+"options": {
+"caseSensitive": true,
+"leftValue": "",
+"typeValidation": "strict",
+"version": 2
+},
+"conditions": [
+{
+"id": "8c5c00c9-b740-48aa-b127-2b858864d63a",
+"leftValue": "={{ $json.status }}",
+"rightValue": "=completed",
+"operator": {
+"type": "string",
+"operation": "equals"
+}
+}
+],
+"combinator": "and"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.if",
+"typeVersion": 2.2,
+"position": [
+-1248,
+-176
+],
+"id": "8111685d-2225-4490-b12e-9c4a9438a4a2",
+"name": "If1"
+},
+{
+"parameters": {
+"amount": 30
+},
+"type": "n8n-nodes-base.wait",
+"typeVersion": 1.1,
+"position": [
+-1776,
+-176
+],
+"id": "34d2f7e8-a40f-42ae-a5b9-7d2af1b99451",
+"name": "Wait1",
+"webhookId": "6d308458-d7ba-427a-8a29-252aa946dfe2"
+},
+{
+"parameters": {
+"driveId": {
+"__rl": true,
+"mode": "list",
+"value": "My Drive"
+},
+"folderId": {
+"__rl": true,
+"value": "1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd",
+"mode": "list",
+"cachedResultName": "temp",
+"cachedResultUrl": "https://drive.google.com/drive/folders/1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-480,
+-768
+],
+"id": "27847ee5-42f5-4dc5-a464-818960079c5f",
+"name": "Upload file2",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/download/{{ $json.job_id }}",
+"sendBody": true,
+"bodyParameters": {
+"parameters": [
+{}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-864,
+-176
+],
+"id": "f5390f1f-ab5c-4ae7-93f3-533d198cb787",
+"name": "HTTP Request12"
+},
+{
+"parameters": {
+"driveId": {
+"__rl": true,
+"mode": "list",
+"value": "My Drive"
+},
+"folderId": {
+"__rl": true,
+"value": "1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd",
+"mode": "list",
+"cachedResultName": "temp",
+"cachedResultUrl": "https://drive.google.com/drive/folders/1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-480,
+-176
+],
+"id": "f9f0ac5b-7c4f-408e-a75b-b234a5b98cf7",
+"name": "Upload file3",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/job-status/{{ $('HTTP Request4').item.json.job_id }}",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-1472,
+928
+],
+"id": "c6d71b13-161b-4695-a017-ce43e18450a5",
+"name": "HTTP Request3"
+},
+{
+"parameters": {
+"method": "POST",
+"url": "http://host.docker.internal:8080/video-filters",
+"sendBody": true,
+"specifyBody": "json",
+"jsonBody": "={\n \"url\": \"{{ $json.webContentLink }}\",\n \"filter_type\": \"crt\",\n \"parameters\": {\n \"resolution_down_scale\": 1,\n \"scanline_intensity\": 0.2,\n \"curvature\": 0.015\n }\n} ",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-2240,
+928
+],
+"id": "a7dcd4b0-65b6-45f9-8d75-d5a724f96d20",
+"name": "HTTP Request4"
+},
+{
+"parameters": {
+"conditions": {
+"options": {
+"caseSensitive": true,
+"leftValue": "",
+"typeValidation": "strict",
+"version": 2
+},
+"conditions": [
+{
+"id": "8c5c00c9-b740-48aa-b127-2b858864d63a",
+"leftValue": "={{ $json.status }}",
+"rightValue": "=completed",
+"operator": {
+"type": "string",
+"operation": "equals"
+}
+}
+],
+"combinator": "and"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.if",
+"typeVersion": 2.2,
+"position": [
+-1216,
+928
+],
+"id": "73ace178-3da5-47c4-8af5-a89ec353feaa",
+"name": "If2"
+},
+{
+"parameters": {
+"amount": 30
+},
+"type": "n8n-nodes-base.wait",
+"typeVersion": 1.1,
+"position": [
+-1760,
+928
+],
+"id": "1ee21751-2b7a-49b8-896f-2d75b193f72b",
+"name": "Wait2",
+"webhookId": "6d308458-d7ba-427a-8a29-252aa946dfe2"
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/download/{{ $json.job_id }}",
+"sendBody": true,
+"bodyParameters": {
+"parameters": [
+{}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-816,
+912
+],
+"id": "2084b148-1020-442b-91d6-a5f70779348a",
+"name": "HTTP Request13"
+},
+{
+"parameters": {
+"driveId": {
+"__rl": true,
+"mode": "list",
+"value": "My Drive"
+},
+"folderId": {
+"__rl": true,
+"value": "1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd",
+"mode": "list",
+"cachedResultName": "temp",
+"cachedResultUrl": "https://drive.google.com/drive/folders/1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-480,
+960
+],
+"id": "6ab9f189-77e7-4e62-98ec-e729612b5b2e",
+"name": "Upload file4",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/job-status/{{ $('HTTP Request14').item.json.job_id }}",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-1440,
+368
+],
+"id": "7e5afe49-1028-4dfc-86b6-77438a407bd6",
+"name": "HTTP Request5"
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/download/{{ $json.job_id }}",
+"sendBody": true,
+"bodyParameters": {
+"parameters": [
+{}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-784,
+352
+],
+"id": "6766ad38-50b3-4c10-ab41-46c0cbb25c25",
+"name": "HTTP Request6"
+},
+{
+"parameters": {
+"method": "POST",
+"url": "http://host.docker.internal:8080/video-aspect-ratio",
+"sendBody": true,
+"specifyBody": "json",
+"jsonBody": "={\n \"url\": \"{{ $json.webContentLink }}\",\n \"aspect_ratio\": \"1:1\",\n \"scale_mode\": \"fill\"\n}",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-2240,
+368
+],
+"id": "e317a889-4564-44df-a751-d4b5ecae5603",
+"name": "HTTP Request14"
+},
+{
+"parameters": {
+"conditions": {
+"options": {
+"caseSensitive": true,
+"leftValue": "",
+"typeValidation": "strict",
+"version": 2
+},
+"conditions": [
+{
+"id": "8c5c00c9-b740-48aa-b127-2b858864d63a",
+"leftValue": "={{ $json.status }}",
+"rightValue": "=completed",
+"operator": {
+"type": "string",
+"operation": "equals"
+}
+}
+],
+"combinator": "and"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.if",
+"typeVersion": 2.2,
+"position": [
+-1184,
+368
+],
+"id": "71fdb2ce-89aa-4df5-85b8-defef01ef5db",
+"name": "If4"
+},
+{
+"parameters": {
+"amount": 30
+},
+"type": "n8n-nodes-base.wait",
+"typeVersion": 1.1,
+"position": [
+-1728,
+368
+],
+"id": "207966a6-3c35-489a-864d-3165201b5952",
+"name": "Wait4",
+"webhookId": "6d308458-d7ba-427a-8a29-252aa946dfe2"
+},
+{
+"parameters": {
+"driveId": {
+"__rl": true,
+"mode": "list",
+"value": "My Drive"
+},
+"folderId": {
+"__rl": true,
+"value": "1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd",
+"mode": "list",
+"cachedResultName": "temp",
+"cachedResultUrl": "https://drive.google.com/drive/folders/1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-464,
+416
+],
+"id": "271be18c-6b33-40ec-a44f-c8204e4befdf",
+"name": "Upload file5",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/job-status/{{ $('HTTP Request17').item.json.job_id }}",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-1408,
+1472
+],
+"id": "4ac7fb24-6d56-4cf6-a154-9ab1541fa552",
+"name": "HTTP Request15"
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/download/{{ $json.job_id }}",
+"sendBody": true,
+"bodyParameters": {
+"parameters": [
+{}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-768,
+1456
+],
+"id": "993f7369-237d-4b93-be46-4528ec949ed9",
+"name": "HTTP Request16"
+},
+{
+"parameters": {
+"method": "POST",
+"url": "http://host.docker.internal:8080/add-subtitles",
+"sendBody": true,
+"specifyBody": "json",
+"jsonBody": "={\n \"url\": \"{{ $json.webContentLink }}\",\n\"settings\": {\n \"position\":\"center-center\",\n \"font-size\": 100,\n \"outline-width\": 2,\n \"line-color\": \"#FFF4E9\",\n \"normal_color\": \"##0000D1\"\n }\n}",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-2224,
+1472
+],
+"id": "9f526d43-0015-4df3-bad4-d70cafbb0d5a",
+"name": "HTTP Request17"
+},
+{
+"parameters": {
+"conditions": {
+"options": {
+"caseSensitive": true,
+"leftValue": "",
+"typeValidation": "strict",
+"version": 2
+},
+"conditions": [
+{
+"id": "8c5c00c9-b740-48aa-b127-2b858864d63a",
+"leftValue": "={{ $json.status }}",
+"rightValue": "=completed",
+"operator": {
+"type": "string",
+"operation": "equals"
+}
+}
+],
+"combinator": "and"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.if",
+"typeVersion": 2.2,
+"position": [
+-1152,
+1472
+],
+"id": "eb938b9d-d590-4cab-ad99-006333f7a3ab",
+"name": "If5"
+},
+{
+"parameters": {
+"amount": 30
+},
+"type": "n8n-nodes-base.wait",
+"typeVersion": 1.1,
+"position": [
+-1696,
+1472
+],
+"id": "e1b865ac-f38e-48f2-9e14-35e3fca693cc",
+"name": "Wait5",
+"webhookId": "6d308458-d7ba-427a-8a29-252aa946dfe2"
+},
+{
+"parameters": {
+"driveId": {
+"__rl": true,
+"mode": "list",
+"value": "My Drive"
+},
+"folderId": {
+"__rl": true,
+"value": "1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd",
+"mode": "list",
+"cachedResultName": "temp",
+"cachedResultUrl": "https://drive.google.com/drive/folders/1zoisSdNJRmWB5a1sRci_lYnsOydgqpxd"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-464,
+1520
+],
+"id": "b591eb18-21ba-4be5-b6c9-2d9a19b2061f",
+"name": "Upload file6",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/job-status/{{ $('HTTP Request21').item.json.job_id }}",
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-1344,
+2272
+],
+"id": "5a9133f3-5302-45fe-a999-27f5ee50a38a",
+"name": "HTTP Request18"
+},
+{
+"parameters": {
+"url": "=http://host.docker.internal:8080/download/{{ $json.job_id }}",
+"sendBody": true,
+"bodyParameters": {
+"parameters": [
+{}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-736,
+2256
+],
+"id": "1538a3ce-d451-4fcf-9d70-83c0308ac268",
+"name": "HTTP Request19"
+},
+{
+"parameters": {
+"conditions": {
+"options": {
+"caseSensitive": true,
+"leftValue": "",
+"typeValidation": "strict",
+"version": 2
+},
+"conditions": [
+{
+"id": "8c5c00c9-b740-48aa-b127-2b858864d63a",
+"leftValue": "={{ $json.status }}",
+"rightValue": "=completed",
+"operator": {
+"type": "string",
+"operation": "equals"
+}
+}
+],
+"combinator": "and"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.if",
+"typeVersion": 2.2,
+"position": [
+-1088,
+2272
+],
+"id": "6f0216a0-0c65-435b-b361-89a32ca7c7a0",
+"name": "If6"
+},
+{
+"parameters": {
+"amount": 30
+},
+"type": "n8n-nodes-base.wait",
+"typeVersion": 1.1,
+"position": [
+-1648,
+2272
+],
+"id": "eee7f3e2-13c0-479a-a04d-fb70fab070f0",
+"name": "Wait6",
+"webhookId": "6d308458-d7ba-427a-8a29-252aa946dfe2"
+},
+{
+"parameters": {
+"name": "={{ $('AI Agent').item.json.output.title }}",
+"driveId": {
+"__rl": true,
+"mode": "list",
+"value": "My Drive"
+},
+"folderId": {
+"__rl": true,
+"value": "1OLZadIiT3pQr_jVA1HNopSHiCqWKE1Rc",
+"mode": "list",
+"cachedResultName": "finals",
+"cachedResultUrl": "https://drive.google.com/drive/folders/1OLZadIiT3pQr_jVA1HNopSHiCqWKE1Rc"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-464,
+2336
+],
+"id": "cb86bc3c-e226-4fe5-85a0-66e427d10b65",
+"name": "Upload file7",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"resource": "fileFolder",
+"queryString": "=nostalgic_song",
+"filter": {},
+"options": {}
+},
+"type": "n8n-nodes-base.googleDrive",
+"typeVersion": 3,
+"position": [
+-2304,
+1968
+],
+"id": "426e6635-23cd-425f-acf0-49f9c896754e",
+"name": "Search files and folders1",
+"credentials": {
+"googleDriveOAuth2Api": {
+"id": "ONanfx0morGFdcbj",
+"name": "Google Drive account"
+}
+}
+},
+{
+"parameters": {
+"conditions": {
+"options": {
+"caseSensitive": true,
+"leftValue": "",
+"typeValidation": "strict",
+"version": 2
+},
+"conditions": [
+{
+"id": "034698f5-b909-4d55-9712-c12949cf744e",
+"leftValue": "={{ $json.name }}",
+"rightValue": "mp3",
+"operator": {
+"type": "string",
+"operation": "contains"
+}
+}
+],
+"combinator": "and"
+},
+"options": {}
+},
+"type": "n8n-nodes-base.filter",
+"typeVersion": 2.2,
+"position": [
+-1808,
+1968
+],
+"id": "4a958925-a732-4d18-828f-3ad4c55f5440",
+"name": "Filter1"
+},
+{
+"parameters": {
+"type": "random"
+},
+"type": "n8n-nodes-base.sort",
+"typeVersion": 1,
+"position": [
+-1376,
+1968
+],
+"id": "e53dcc49-38ed-45ee-840c-81f51ddef0fa",
+"name": "Sort1"
+},
+{
+"parameters": {
+"method": "POST",
+"url": "http://host.docker.internal:8080/add-music",
+"sendBody": true,
+"bodyParameters": {
+"parameters": [
+{
+"name": "video_url",
+"value": "={{ $('Upload file6').item.json.webContentLink }}"
+},
+{
+"name": "music_url",
+"value": "=https://drive.google.com/uc?id={{ $json.id }}&export=download"
+},
+{
+"name": "volume",
+"value": "=0.1"
+},
+{
+"name": "loop_music",
+"value": "true"
+}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.httpRequest",
+"typeVersion": 4.3,
+"position": [
+-2208,
+2272
+],
+"id": "fa6891f8-3876-412e-b7d0-70c29978ee3b",
+"name": "HTTP Request21"
+},
+{
+"parameters": {
+"fieldsToAggregate": {
+"fieldToAggregate": [
+{
+"fieldToAggregate": "id"
+}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.aggregate",
+"typeVersion": 1,
+"position": [
+-976,
+1968
+],
+"id": "3d4e79ad-6043-47f6-b170-7b543d491b77",
+"name": "Aggregate2"
+},
+{
+"parameters": {
+"assignments": {
+"assignments": [
+{
+"id": "0b3f3b8a-7457-46f7-9c40-2cd2bfa22e7e",
+"name": "id[0]",
+"value": "={{ $json.id[0] }}",
+"type": "string"
+}
+]
+},
+"options": {}
+},
+"type": "n8n-nodes-base.set",
+"typeVersion": 3.4,
+"position": [
+-544,
+1968
+],
+"id": "37e3a8a9-1ef2-431c-954c-348d424a6132",
+"name": "Edit Fields1"
+},
+{
+"parameters": {
+"content": "## Combine videos\nCombine the clips with the voiceover\n",
+"height": 528,
+"width": 2064,
+"color": 5
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-2368,
+-896
+],
+"typeVersion": 1,
+"id": "bee68589-782d-4051-b4e2-70b296e81235",
+"name": "Sticky Note3"
+},
+{
+"parameters": {
+"content": "## Apply voice filter\n",
+"height": 528,
+"width": 2064,
+"color": 6
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-2368,
+-352
+],
+"typeVersion": 1,
+"id": "eb4bfdef-a059-4ba4-9a10-fedf31d3947c",
+"name": "Sticky Note4"
+},
+{
+"parameters": {
+"content": "## Change the aspect ratio",
+"height": 528,
+"width": 2064,
+"color": 7
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-2368,
+192
+],
+"typeVersion": 1,
+"id": "e004bc1d-ce9f-4501-b056-95628a3567ab",
+"name": "Sticky Note5"
+},
+{
+"parameters": {
+"content": "## Apply video filter",
+"height": 528,
+"width": 2064
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-2368,
+736
+],
+"typeVersion": 1,
+"id": "ae5df64d-c192-4708-b681-058f78ae88ac",
+"name": "Sticky Note6"
+},
+{
+"parameters": {
+"content": "## Add subtitles\n",
+"height": 528,
+"width": 2064,
+"color": 2
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-2368,
+1280
+],
+"typeVersion": 1,
+"id": "3a9953b8-084a-44aa-8fd3-27a03bd6d3ec",
+"name": "Sticky Note7"
+},
+{
+"parameters": {
+"content": "## Choose and add the music\n",
+"height": 688,
+"width": 2080,
+"color": 3
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-2368,
+1824
+],
+"typeVersion": 1,
+"id": "4e5bf113-6b90-4e74-b51d-9eb0f6c7ba52",
+"name": "Sticky Note8"
+},
+{
+"parameters": {
+"content": "## Generate script with clips\n",
+"height": 528,
+"width": 2064
+},
+"type": "n8n-nodes-base.stickyNote",
+"position": [
+-2368,
+-2272
+],
+"typeVersion": 1,
+"id": "ca7178da-5d2c-473f-81d6-88626e7ed670",
+"name": "Sticky Note9"
+},
+{
+"parameters": {
+"rule": {
+"interval": [
+{
+"field": "minutes",
+"minutesInterval": 20
+}
+]
+}
+},
+"type": "n8n-nodes-base.scheduleTrigger",
+"typeVersion": 1.3,
+"position": [
+-2144,
+-2112
+],
+"id": "1fa1f371-90e5-4946-ab1b-00ca15b7a734",
+"name": "Schedule Trigger"
+}
+],
+"connections": {
+"AI Agent": {
+"main": [
+[
+{
+"node": "Split Out",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"OpenAI Chat Model": {
+"ai_languageModel": [
+[
+{
+"node": "AI Agent",
+"type": "ai_languageModel",
+"index": 0
+}
+]
+]
+},
+"Structured Output Parser": {
+"ai_outputParser": [
+[
+{
+"node": "AI Agent",
+"type": "ai_outputParser",
+"index": 0
+}
+]
+]
+},
+"Split Out": {
+"main": [
+[
+{
+"node": "Loop Over Items",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Search files and folders": {
+"main": [
+[
+{
+"node": "Filter",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Filter": {
+"main": [
+[
+{
+"node": "Sort",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Sort": {
+"main": [
+[
+{
+"node": "Aggregate",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Aggregate": {
+"main": [
+[
+{
+"node": "Edit Fields",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Convert text to speech": {
+"main": [
+[
+{
+"node": "Upload file",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Upload file": {
+"main": [
+[
+{
+"node": "HTTP Request7",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Edit Fields": {
+"main": [
+[
+{
+"node": "Convert text to speech",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request7": {
+"main": [
+[
+{
+"node": "Wait3",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request8": {
+"main": [
+[
+{
+"node": "If3",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"If3": {
+"main": [
+[
+{
+"node": "HTTP Request9",
+"type": "main",
+"index": 0
+}
+],
+[
+{
+"node": "Wait3",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Wait3": {
+"main": [
+[
+{
+"node": "HTTP Request8",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request9": {
+"main": [
+[
+{
+"node": "Upload file1",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Upload file1": {
+"main": [
+[
+{
+"node": "Loop Over Items",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Loop Over Items": {
+"main": [
+[
+{
+"node": "Aggregate1",
+"type": "main",
+"index": 0
+}
+],
+[
+{
+"node": "Search files and folders",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Aggregate1": {
+"main": [
+[
+{
+"node": "HTTP Request",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request": {
+"main": [
+[
+{
+"node": "Wait",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request10": {
+"main": [
+[
+{
+"node": "If",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"If": {
+"main": [
+[
+{
+"node": "HTTP Request11",
+"type": "main",
+"index": 0
+}
+],
+[
+{
+"node": "Wait",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Wait": {
+"main": [
+[
+{
+"node": "HTTP Request10",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request11": {
+"main": [
+[
+{
+"node": "Upload file2",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request1": {
+"main": [
+[
+{
+"node": "If1",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request2": {
+"main": [
+[
+{
+"node": "Wait1",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"If1": {
+"main": [
+[
+{
+"node": "HTTP Request12",
+"type": "main",
+"index": 0
+}
+],
+[
+{
+"node": "Wait1",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Wait1": {
+"main": [
+[
+{
+"node": "HTTP Request1",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Upload file2": {
+"main": [
+[
+{
+"node": "HTTP Request2",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request12": {
+"main": [
+[
+{
+"node": "Upload file3",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Upload file3": {
+"main": [
+[
+{
+"node": "HTTP Request14",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request3": {
+"main": [
+[
+{
+"node": "If2",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request4": {
+"main": [
+[
+{
+"node": "Wait2",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"If2": {
+"main": [
+[
+{
+"node": "HTTP Request13",
+"type": "main",
+"index": 0
+}
+],
+[
+{
+"node": "Wait2",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Wait2": {
+"main": [
+[
+{
+"node": "HTTP Request3",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request13": {
+"main": [
+[
+{
+"node": "Upload file4",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Upload file4": {
+"main": [
+[
+{
+"node": "HTTP Request17",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request5": {
+"main": [
+[
+{
+"node": "If4",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request6": {
+"main": [
+[
+{
+"node": "Upload file5",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request14": {
+"main": [
+[
+{
+"node": "Wait4",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"If4": {
+"main": [
+[
+{
+"node": "HTTP Request6",
+"type": "main",
+"index": 0
+}
+],
+[
+{
+"node": "Wait4",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Wait4": {
+"main": [
+[
+{
+"node": "HTTP Request5",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Upload file5": {
+"main": [
+[
+{
+"node": "HTTP Request4",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request15": {
+"main": [
+[
+{
+"node": "If5",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request16": {
+"main": [
+[
+{
+"node": "Upload file6",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request17": {
+"main": [
+[
+{
+"node": "Wait5",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"If5": {
+"main": [
+[
+{
+"node": "HTTP Request16",
+"type": "main",
+"index": 0
+}
+],
+[
+{
+"node": "Wait5",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Wait5": {
+"main": [
+[
+{
+"node": "HTTP Request15",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Upload file6": {
+"main": [
+[
+{
+"node": "Search files and folders1",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request18": {
+"main": [
+[
+{
+"node": "If6",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request19": {
+"main": [
+[
+{
+"node": "Upload file7",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"If6": {
+"main": [
+[
+{
+"node": "HTTP Request19",
+"type": "main",
+"index": 0
+}
+],
+[
+{
+"node": "Wait6",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Wait6": {
+"main": [
+[
+{
+"node": "HTTP Request18",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Upload file7": {
+"main": [
+[]
+]
+},
+"Search files and folders1": {
+"main": [
+[
+{
+"node": "Filter1",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Filter1": {
+"main": [
+[
+{
+"node": "Sort1",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Sort1": {
+"main": [
+[
+{
+"node": "Aggregate2",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"HTTP Request21": {
+"main": [
+[
+{
+"node": "Wait6",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Aggregate2": {
+"main": [
+[
+{
+"node": "Edit Fields1",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Edit Fields1": {
+"main": [
+[
+{
+"node": "HTTP Request21",
+"type": "main",
+"index": 0
+}
+]
+]
+},
+"Schedule Trigger": {
+"main": [
+[
+{
+"node": "AI Agent",
+"type": "main",
+"index": 0
+}
+]
+]
+}
+},
+"pinData": {},
+"meta": {
+"templateCredsSetupCompleted": true,
+"instanceId": "6f7cbd7bd4f0b3c65196b41717821572b4a9e1ab2753457029e81c26ebe58e5d"
+}
+}
